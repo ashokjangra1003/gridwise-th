@@ -1,0 +1,17 @@
+{
+  "completed_refreshes": 12,
+  "batch_seconds": 1.345496,
+  "energy": {
+    "role": "rollup_refresh_batch",
+    "workers": 0,
+    "jobs": 12,
+    "start_utc": "2026-12-20T09:21:05.071486Z",
+    "end_utc": "2026-12-20T09:21:06.416982Z",
+    "overlapping_samples": 2,
+    "time_coverage_fraction": 1,
+    "covered_seconds": 1.345496,
+    "covered_cpu_wh": 0.0017129138327777777,
+    "adequate_sampling": false
+  },
+  "limitations": "Frozen synthetic fixture, full refresh not incremental updates. Host CPU estimate including orchestration/background; not wall energy. Separate batch from read trials. Requires at least 5 seconds, five samples and 90% coverage. Real refresh cadence and freshness must be measured for net savings."
+}

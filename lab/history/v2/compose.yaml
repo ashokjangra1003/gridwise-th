@@ -1,0 +1,43 @@
+name: gridwise-lab
+x-worker: &worker
+  image: gridwise-lab:local
+  pull_policy: never
+  command: ["worker"]
+  environment:
+    GOMAXPROCS: "1"
+  cpus: 0.75
+  mem_limit: 128m
+  pids_limit: 64
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [lab]
+  healthcheck:
+    test: ["CMD", "/gridlab", "health"]
+    interval: 3s
+    timeout: 2s
+    retries: 20
+services:
+  worker-a: *worker
+  worker-b: *worker
+  worker-c: *worker
+  lab:
+    image: gridwise-lab:local
+    build: .
+    command: ["benchmark"]
+    environment:
+      GOMAXPROCS: "1"
+    cpus: 0.5
+    mem_limit: 128m
+    pids_limit: 64
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [lab]
+    depends_on:
+      worker-a: {condition: service_healthy}
+      worker-b: {condition: service_healthy}
+      worker-c: {condition: service_healthy}
+networks:
+  lab:
+    internal: true

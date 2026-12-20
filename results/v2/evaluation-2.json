@@ -1,0 +1,558 @@
+{
+  "version": "gridwise-arrivals-v1",
+  "source": "Mac host CPU power estimates integrated over fixed-horizon mixed traces",
+  "limitations": "Not wall electricity, container-only energy, or cooling measurements. Small experiment: background load, temperature, timestamps, and sampling can dominate differences. Signed reductions can be negative. Repeat on new traces.",
+  "evaluation_trials": [
+    {
+      "role": "fixed",
+      "host_cpu_energy": {
+        "role": "fixed",
+        "workers": 3,
+        "jobs": 720,
+        "start_utc": "2026-12-19T04:31:55.71486509Z",
+        "end_utc": "2026-12-19T04:32:12.726997167Z",
+        "overlapping_samples": 18,
+        "time_coverage_fraction": 1,
+        "covered_seconds": 17.012132077,
+        "covered_cpu_wh": 0.016127646297800557,
+        "estimated_full_trial_cpu_wh": 0.016127646297800557,
+        "mean_cpu_watts": 3.4128307027769385,
+        "adequate_sampling": true
+      },
+      "deadline_misses": 0,
+      "http_requests": 720,
+      "wave_decisions": [
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 0,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 1
+          },
+          "queue_seconds": 6.917e-06,
+          "max_job_latency_seconds": 0.039087542,
+          "missed_jobs": 0,
+          "http_requests": 120,
+          "worker_cpu_seconds": 0.06405600000001499
+        },
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 2,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 1
+          },
+          "queue_seconds": 0.00124446,
+          "max_job_latency_seconds": 0.037448376,
+          "missed_jobs": 0,
+          "http_requests": 120,
+          "worker_cpu_seconds": 0.08545799999996717
+        },
+        {
+          "class": "heavy",
+          "jobs": 360,
+          "rounds_per_job": 60000,
+          "arrival_offset_seconds": 4,
+          "deadline_seconds_after_arrival": 12,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 1
+          },
+          "queue_seconds": 0.006770461,
+          "max_job_latency_seconds": 3.513798796,
+          "missed_jobs": 0,
+          "http_requests": 360,
+          "worker_cpu_seconds": 7.864779999999925
+        },
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 10,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 1
+          },
+          "queue_seconds": 0.007332505,
+          "max_job_latency_seconds": 0.042768297,
+          "missed_jobs": 0,
+          "http_requests": 120,
+          "worker_cpu_seconds": 0.08884399999996617
+        }
+      ]
+    },
+    {
+      "role": "batched",
+      "host_cpu_energy": {
+        "role": "batched",
+        "workers": 3,
+        "jobs": 720,
+        "start_utc": "2026-12-19T04:32:14.733346085Z",
+        "end_utc": "2026-12-19T04:32:31.743251927Z",
+        "overlapping_samples": 18,
+        "time_coverage_fraction": 1,
+        "covered_seconds": 17.009905842,
+        "covered_cpu_wh": 0.013855197966436946,
+        "estimated_full_trial_cpu_wh": 0.013855197966436946,
+        "mean_cpu_watts": 2.9323332617171234,
+        "adequate_sampling": true
+      },
+      "deadline_misses": 0,
+      "http_requests": 90,
+      "wave_decisions": [
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 0,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 2.208e-06,
+          "max_job_latency_seconds": 0.033198708,
+          "missed_jobs": 0,
+          "http_requests": 15,
+          "worker_cpu_seconds": 0.08451799999999565
+        },
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 2,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 0.005300876,
+          "max_job_latency_seconds": 0.037369959,
+          "missed_jobs": 0,
+          "http_requests": 15,
+          "worker_cpu_seconds": 0.0907280000000128
+        },
+        {
+          "class": "heavy",
+          "jobs": 360,
+          "rounds_per_job": 60000,
+          "arrival_offset_seconds": 4,
+          "deadline_seconds_after_arrival": 12,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 0.006354752,
+          "max_job_latency_seconds": 3.45441217,
+          "missed_jobs": 0,
+          "http_requests": 45,
+          "worker_cpu_seconds": 7.76566900000001
+        },
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 10,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 0.003769505,
+          "max_job_latency_seconds": 0.035475213,
+          "missed_jobs": 0,
+          "http_requests": 15,
+          "worker_cpu_seconds": 0.0897550000000038
+        }
+      ]
+    },
+    {
+      "role": "adaptive",
+      "host_cpu_energy": {
+        "role": "adaptive",
+        "workers": 3,
+        "jobs": 720,
+        "start_utc": "2026-12-19T04:32:33.750837344Z",
+        "end_utc": "2026-12-19T04:32:50.76174088Z",
+        "overlapping_samples": 17,
+        "time_coverage_fraction": 0.9859564981075558,
+        "covered_seconds": 16.77201088,
+        "covered_cpu_wh": 0.010708057524600004,
+        "estimated_full_trial_cpu_wh": 0.01086057807332579,
+        "mean_cpu_watts": 2.29841295503381,
+        "adequate_sampling": true
+      },
+      "deadline_misses": 0,
+      "http_requests": 90,
+      "wave_decisions": [
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 0,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 4.7584e-05,
+          "max_job_latency_seconds": 0.035284,
+          "missed_jobs": 0,
+          "http_requests": 15,
+          "worker_cpu_seconds": 0.08571299999995574
+        },
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 2,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 0.001119084,
+          "max_job_latency_seconds": 0.032537876,
+          "missed_jobs": 0,
+          "http_requests": 15,
+          "worker_cpu_seconds": 0.08738999999999209
+        },
+        {
+          "class": "heavy",
+          "jobs": 360,
+          "rounds_per_job": 60000,
+          "arrival_offset_seconds": 4,
+          "deadline_seconds_after_arrival": 12,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 0.002537294,
+          "max_job_latency_seconds": 3.462580364,
+          "missed_jobs": 0,
+          "http_requests": 45,
+          "worker_cpu_seconds": 7.808032999999988
+        },
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 10,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 0.006176657,
+          "max_job_latency_seconds": 0.038347324,
+          "missed_jobs": 0,
+          "http_requests": 15,
+          "worker_cpu_seconds": 0.09031100000000691
+        }
+      ]
+    },
+    {
+      "role": "adaptive",
+      "host_cpu_energy": {
+        "role": "adaptive",
+        "workers": 3,
+        "jobs": 720,
+        "start_utc": "2026-12-19T04:32:52.768908839Z",
+        "end_utc": "2026-12-19T04:33:09.780619264Z",
+        "overlapping_samples": 18,
+        "time_coverage_fraction": 1,
+        "covered_seconds": 17.011710425,
+        "covered_cpu_wh": 0.011199094701957776,
+        "estimated_full_trial_cpu_wh": 0.011199094701957776,
+        "mean_cpu_watts": 2.369940465704112,
+        "adequate_sampling": true
+      },
+      "deadline_misses": 0,
+      "http_requests": 90,
+      "wave_decisions": [
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 0,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 3.583e-06,
+          "max_job_latency_seconds": 0.037185375,
+          "missed_jobs": 0,
+          "http_requests": 15,
+          "worker_cpu_seconds": 0.09040499999999696
+        },
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 2,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 0.001951209,
+          "max_job_latency_seconds": 0.021191751,
+          "missed_jobs": 0,
+          "http_requests": 15,
+          "worker_cpu_seconds": 0.0556410000000227
+        },
+        {
+          "class": "heavy",
+          "jobs": 360,
+          "rounds_per_job": 60000,
+          "arrival_offset_seconds": 4,
+          "deadline_seconds_after_arrival": 12,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 0.005780252,
+          "max_job_latency_seconds": 3.501681795,
+          "missed_jobs": 0,
+          "http_requests": 45,
+          "worker_cpu_seconds": 7.861002000000006
+        },
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 10,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 0.005103796,
+          "max_job_latency_seconds": 0.036522213,
+          "missed_jobs": 0,
+          "http_requests": 15,
+          "worker_cpu_seconds": 0.08963599999999872
+        }
+      ]
+    },
+    {
+      "role": "batched",
+      "host_cpu_energy": {
+        "role": "batched",
+        "workers": 3,
+        "jobs": 720,
+        "start_utc": "2026-12-19T04:33:11.788128292Z",
+        "end_utc": "2026-12-19T04:33:28.801271092Z",
+        "overlapping_samples": 18,
+        "time_coverage_fraction": 1,
+        "covered_seconds": 17.0131428,
+        "covered_cpu_wh": 0.019627207300485557,
+        "estimated_full_trial_cpu_wh": 0.019627207300485557,
+        "mean_cpu_watts": 4.153138965115135,
+        "adequate_sampling": true
+      },
+      "deadline_misses": 0,
+      "http_requests": 90,
+      "wave_decisions": [
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 0,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 2.083e-06,
+          "max_job_latency_seconds": 0.033389375,
+          "missed_jobs": 0,
+          "http_requests": 15,
+          "worker_cpu_seconds": 0.0864159999999643
+        },
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 2,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 0.002754793,
+          "max_job_latency_seconds": 0.034627376,
+          "missed_jobs": 0,
+          "http_requests": 15,
+          "worker_cpu_seconds": 0.09055500000000194
+        },
+        {
+          "class": "heavy",
+          "jobs": 360,
+          "rounds_per_job": 60000,
+          "arrival_offset_seconds": 4,
+          "deadline_seconds_after_arrival": 12,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 0.006957335,
+          "max_job_latency_seconds": 3.51313242,
+          "missed_jobs": 0,
+          "http_requests": 45,
+          "worker_cpu_seconds": 7.821271999999993
+        },
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 10,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 8
+          },
+          "queue_seconds": 0.00695813,
+          "max_job_latency_seconds": 0.035728213,
+          "missed_jobs": 0,
+          "http_requests": 15,
+          "worker_cpu_seconds": 0.0797059999999874
+        }
+      ]
+    },
+    {
+      "role": "fixed",
+      "host_cpu_energy": {
+        "role": "fixed",
+        "workers": 3,
+        "jobs": 720,
+        "start_utc": "2026-12-19T04:33:30.806396801Z",
+        "end_utc": "2026-12-19T04:33:47.813661337Z",
+        "overlapping_samples": 18,
+        "time_coverage_fraction": 1,
+        "covered_seconds": 17.007264536,
+        "covered_cpu_wh": 0.010946997655561947,
+        "estimated_full_trial_cpu_wh": 0.010946997655561947,
+        "mean_cpu_watts": 2.3171975408863603,
+        "adequate_sampling": true
+      },
+      "deadline_misses": 0,
+      "http_requests": 720,
+      "wave_decisions": [
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 0,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 1
+          },
+          "queue_seconds": 2.4542e-05,
+          "max_job_latency_seconds": 0.040980667,
+          "missed_jobs": 0,
+          "http_requests": 120,
+          "worker_cpu_seconds": 0.08475100000001135
+        },
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 2,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 1
+          },
+          "queue_seconds": 0.002299293,
+          "max_job_latency_seconds": 0.038481918,
+          "missed_jobs": 0,
+          "http_requests": 120,
+          "worker_cpu_seconds": 0.08806599999995512
+        },
+        {
+          "class": "heavy",
+          "jobs": 360,
+          "rounds_per_job": 60000,
+          "arrival_offset_seconds": 4,
+          "deadline_seconds_after_arrival": 12,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 1
+          },
+          "queue_seconds": 0.005260794,
+          "max_job_latency_seconds": 3.455322629,
+          "missed_jobs": 0,
+          "http_requests": 360,
+          "worker_cpu_seconds": 7.77503399999982
+        },
+        {
+          "class": "light",
+          "jobs": 120,
+          "rounds_per_job": 1000,
+          "arrival_offset_seconds": 10,
+          "deadline_seconds_after_arrival": 3,
+          "plan": {
+            "workers": 3,
+            "jobs_per_request": 1
+          },
+          "queue_seconds": 0.003551324,
+          "max_job_latency_seconds": 0.038332866,
+          "missed_jobs": 0,
+          "http_requests": 120,
+          "worker_cpu_seconds": 0.0865350000001186
+        }
+      ]
+    }
+  ],
+  "arms": [
+    {
+      "role": "fixed",
+      "runs": 2,
+      "valid_power_runs": 2,
+      "completed_jobs_across_runs": 1440,
+      "deadline_misses": 0,
+      "mean_http_requests": 720,
+      "mean_estimated_host_cpu_wh": 0.013537321976681251,
+      "worst_job_latency_seconds": 3.513798796,
+      "estimated_host_cpu_wh_per_job": 1.880183607872396e-05
+    },
+    {
+      "role": "batched",
+      "runs": 2,
+      "valid_power_runs": 2,
+      "completed_jobs_across_runs": 1440,
+      "deadline_misses": 0,
+      "mean_http_requests": 90,
+      "mean_estimated_host_cpu_wh": 0.016741202633461252,
+      "worst_job_latency_seconds": 3.51313242,
+      "estimated_host_cpu_wh_per_job": 2.3251670324251738e-05
+    },
+    {
+      "role": "adaptive",
+      "runs": 2,
+      "valid_power_runs": 2,
+      "completed_jobs_across_runs": 1440,
+      "deadline_misses": 0,
+      "mean_http_requests": 90,
+      "mean_estimated_host_cpu_wh": 0.011029836387641784,
+      "worst_job_latency_seconds": 3.501681795,
+      "estimated_host_cpu_wh_per_job": 1.5319217205058034e-05
+    }
+  ],
+  "adaptive_uses_multiple_plans": false,
+  "adaptive_same_as_fixed": false,
+  "adaptive_same_as_batched": true,
+  "batched_vs_fixed_estimated_cpu_wh_reduction_percent": -23.667019683057354,
+  "adaptive_vs_fixed_estimated_cpu_wh_reduction_percent": 18.522759474575125,
+  "note": "Reductions are reported only for complete matched comparisons with no deadline misses and different policies. If adaptive uses the same plans as a fixed arm, differences against that arm are repeatability/noise; no adaptive benefit established."
+}

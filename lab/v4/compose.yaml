@@ -1,0 +1,60 @@
+name: gridwise-v4
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: gridwise_v4
+      POSTGRES_USER: gridwise_admin
+      POSTGRES_PASSWORD: gridwise_v4_local_admin
+    cpus: 1.0
+    mem_limit: 512m
+    networks: [lab]
+    volumes:
+      - v4_data:/var/lib/postgresql/data
+      - ./init/001-fixture.sql:/docker-entrypoint-initdb.d/001-fixture.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U gridwise_admin -d gridwise_v4"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+  api:
+    image: gridwise-v4:local
+    build: .
+    command: ["serve"]
+    environment:
+      GOMAXPROCS: "1"
+      DATABASE_URL: postgres://gridwise_reader:gridwise_v4_local_reader@db:5432/gridwise_v4?sslmode=disable
+    cpus: 0.75
+    mem_limit: 128m
+    pids_limit: 64
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [lab]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "/gridv4", "health"]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+  bench:
+    image: gridwise-v4:local
+    pull_policy: never
+    command: ["smoke"]
+    environment:
+      GOMAXPROCS: "1"
+    cpus: 0.5
+    mem_limit: 128m
+    pids_limit: 64
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [lab]
+    depends_on:
+      api: {condition: service_healthy}
+networks:
+  lab:
+    internal: true
+volumes:
+  v4_data:

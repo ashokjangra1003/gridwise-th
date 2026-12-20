@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GridWise TH local research dashboard for reported historical utility data and hypothetical resource scenarios.">
+<title>GridWise TH | Resource planning dashboard</title>
+<link rel="stylesheet" href="/styles.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#overview" aria-label="GridWise TH overview"><span class="brand-mark" aria-hidden="true">G</span><span>GridWise <strong>TH</strong></span></a>
+  <nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#history">History</a><a href="#simulation">Simulation</a></nav>
+  <span class="local">Local research workspace</span>
+</header>
+<main>
+<section id="overview">
+  <div class="hero">
+    <div><p class="eyebrow">Thailand &middot; resource research</p><h1>Resource planning dashboard</h1><p class="sub">Explore reported electricity and billed-water demand, then test hypothetical resource budgets.</p></div>
+    <button id="refresh" class="secondary" type="button">Refresh data</button>
+  </div>
+  <p id="dashboard-status" class="notice" role="status">Loading normalized datasets&hellip;</p>
+  <div class="metric-grid">
+    <article class="metric"><div class="metric-top"><span>Electricity forecast</span><span class="tag reported">Reported data</span></div><div class="metric-value" id="elec-forecast">—</div><p id="elec-forecast-label" class="muted">Awaiting electricity series</p><p id="elec-model" class="model"></p></article>
+    <article class="metric"><div class="metric-top"><span>Billed-water forecast</span><span class="tag uncertain">Unit unverified</span></div><div class="metric-value" id="water-forecast">—</div><p id="water-forecast-label" class="muted">Awaiting water series</p><p id="water-model" class="model"></p></article>
+    <article class="metric metric-coverage"><div class="metric-top"><span>Historical observations</span></div><div class="metric-value" id="coverage">—</div><p id="coverage-label" class="muted">Electricity and billed-water months</p><p class="model">Separate geographic and physical definitions.</p></article>
+  </div>
+</section>
+<section id="history" class="section">
+  <div class="section-heading"><div><h2>Historical demand</h2><p class="muted">Monthly reported statistics. Forecast selection uses six walk-forward validation months.</p></div><label class="range">Chart window <select id="window"><option value="36" selected>Last 36 months</option><option value="12">Last 12 months</option><option value="all">All observations</option></select></label></div>
+  <div class="chart-grid">
+    <article class="panel chart-panel">
+      <div class="panel-head"><div><h3>Electricity consumption</h3><p class="muted">MEA service area &middot; MWh/month</p></div></div>
+      <canvas id="electricity-chart" aria-label="Historical electricity consumption line chart" role="img"></canvas>
+      <p id="electricity-chart-info" class="chart-info"></p>
+      <h4>Model validation &middot; MAE (MWh)</h4>
+      <div id="electricity-mae" class="mae"></div>
+    </article>
+    <article class="panel chart-panel">
+      <div class="panel-head"><div><h3>Billed-water quantity</h3><p class="muted">Bangkok, Nonthaburi, Samut Prakan &middot; unverified unit</p></div></div>
+      <canvas id="water-chart" aria-label="Historical billed-water quantity line chart" role="img"></canvas>
+      <p id="water-chart-info" class="chart-info"></p>
+      <h4>Model validation &middot; MAE (source units)</h4>
+      <div id="water-mae" class="mae"></div>
+    </article>
+  </div>
+  <div class="caution"><strong>Interpretation:</strong> billed-water unit remains unverified and these utility service definitions differ. Historical consumption does not establish available electricity or water capacity. Validation errors are used for model selection, not independent proof of accuracy.</div>
+</section>
+<section id="simulation" class="section">
+  <div class="section-heading"><div><h2>Hypothetical capacity simulation</h2><p class="muted">Explore synthetic proposals using configurable research budgets.</p></div><span class="tag synthetic">Synthetic scenario only</span></div>
+  <div class="panel scenario-panel">
+    <form id="scenario-form">
+      <div class="budget-grid">
+        <label>Incremental peak power (MW)<input id="power-budget" type="number" min="0.001" max="1000000" step="any" required></label>
+        <label>Incremental water (m³/day)<input id="water-budget" type="number" min="0.001" max="1000000000" step="any" required></label>
+      </div>
+      <div class="section-heading proposals-head"><div><h3>Illustrative proposals</h3><p class="muted">Edit synthetic project assumptions and priority points.</p></div></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th scope="col">Proposal</th><th scope="col">IT peak MW</th><th scope="col">PUE</th><th scope="col">Daily utilization</th><th scope="col">Site WUE (L/kWh)</th><th scope="col">Priority points</th></tr></thead>
+        <tbody id="project-rows"></tbody>
+      </table></div>
+      <div class="form-actions"><button id="run" class="primary" type="submit" disabled>Run simulation</button><button id="reset" class="secondary" type="button" disabled>Reset assumptions</button><span id="simulation-status" role="status" class="muted"></span></div>
+    </form>
+    <p class="caution compact">Budgets and priority scores are hypothetical, user-input assumptions. Results are not a real utility-capacity assessment, project approval or environmental impact estimate.</p>
+  </div>
+  <div class="comparison-header"><h3>Algorithm comparison</h3><p class="muted">Higher priority points are preferred, subject to both budgets.</p></div>
+  <div id="scenario-results" class="result-grid"><p class="muted">Run the simulation to compare algorithms.</p></div>
+</section>
+<footer>GridWise TH &middot; Local, open-source research prototype. Historical source: MEA / EPPO and MWA. No live infrastructure controls.</footer>
+</main>
+</body>
+</html>

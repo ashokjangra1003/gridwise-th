@@ -1,0 +1,148 @@
+{
+  "version": "gridwise-query-pool-v5",
+  "energy_source": "Mac host CPU subsystem estimates integrated over identical timed Docker API report traces.",
+  "limitations": "Host CPU energy, not wall electricity or exact container attribution. Synthetic frozen sales fixture; rollup build/refresh energy excluded from read traces and must be assessed separately. Randomized ten matched blocks with five repeated shapes; exploratory bootstrap intervals, two calibration observations per condition, multiple comparisons not adjusted. No water or cooling measurement. Model receives report window at request time.",
+  "best_static_aggregate": {
+    "strategy": "aggregate",
+    "max_open_connections": 2
+  },
+  "best_static_rollup": {
+    "strategy": "rollup",
+    "max_open_connections": 2
+  },
+  "deployment_recommendation": "Retain baseline pending convincing evidence of a distinct policy advantage.",
+  "arms": [
+    {
+      "role": "baseline",
+      "runs": 10,
+      "valid_power_runs": 10,
+      "completed_api_responses": 2560,
+      "deadline_misses": 0,
+      "total_database_summary_queries": 2560,
+      "aggregate_queries": 2560,
+      "rollup_queries": 0,
+      "pool_wait_count": 2,
+      "pool_wait_seconds": 0.051886916,
+      "pool_changes": 0,
+      "mean_estimated_cpu_wh_per_trace": 0.01213841395328059,
+      "estimated_cpu_wh_per_response": 4.741567950500231e-05,
+      "worst_run_p95_seconds": 0.402186042
+    },
+    {
+      "role": "tuned_aggregate",
+      "runs": 10,
+      "valid_power_runs": 10,
+      "completed_api_responses": 2560,
+      "deadline_misses": 0,
+      "total_database_summary_queries": 2560,
+      "aggregate_queries": 2560,
+      "rollup_queries": 0,
+      "pool_wait_count": 2481,
+      "pool_wait_seconds": 24.02265388,
+      "pool_changes": 10,
+      "mean_estimated_cpu_wh_per_trace": 0.01282478121167264,
+      "estimated_cpu_wh_per_response": 5.009680160809625e-05,
+      "worst_run_p95_seconds": 0.224183961
+    },
+    {
+      "role": "tuned_rollup",
+      "runs": 10,
+      "valid_power_runs": 10,
+      "completed_api_responses": 2560,
+      "deadline_misses": 0,
+      "total_database_summary_queries": 2560,
+      "aggregate_queries": 0,
+      "rollup_queries": 2560,
+      "pool_wait_count": 2444,
+      "pool_wait_seconds": 1.953413186,
+      "pool_changes": 10,
+      "mean_estimated_cpu_wh_per_trace": 0.01285573717202262,
+      "estimated_cpu_wh_per_response": 5.0217723328213356e-05,
+      "worst_run_p95_seconds": 0.084365375
+    },
+    {
+      "role": "adaptive",
+      "runs": 10,
+      "valid_power_runs": 10,
+      "completed_api_responses": 2560,
+      "deadline_misses": 0,
+      "total_database_summary_queries": 2560,
+      "aggregate_queries": 1408,
+      "rollup_queries": 1152,
+      "pool_wait_count": 1364,
+      "pool_wait_seconds": 10.494550022999999,
+      "pool_changes": 26,
+      "mean_estimated_cpu_wh_per_trace": 0.011548152700253906,
+      "estimated_cpu_wh_per_response": 4.510997148536682e-05,
+      "worst_run_p95_seconds": 0.219467458
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline": "baseline",
+      "alternative": "tuned_aggregate",
+      "valid_matched_blocks": 10,
+      "distinct_policy_blocks": 10,
+      "blocks_with_lower_alternative_energy": 7,
+      "observed_energy_reduction_percent": -5.654505284082423,
+      "paired_bootstrap_95pct_low": -64.77718408432223,
+      "paired_bootstrap_95pct_high": 24.163800441106854,
+      "interpretation": "Interval includes zero; no convincing energy advantage established."
+    },
+    {
+      "baseline": "baseline",
+      "alternative": "tuned_rollup",
+      "valid_matched_blocks": 10,
+      "distinct_policy_blocks": 10,
+      "blocks_with_lower_alternative_energy": 5,
+      "observed_energy_reduction_percent": -5.909530038297639,
+      "paired_bootstrap_95pct_low": -38.79324429145852,
+      "paired_bootstrap_95pct_high": 23.588235548643134,
+      "interpretation": "Interval includes zero; no convincing energy advantage established."
+    },
+    {
+      "baseline": "tuned_aggregate",
+      "alternative": "tuned_rollup",
+      "valid_matched_blocks": 10,
+      "distinct_policy_blocks": 10,
+      "blocks_with_lower_alternative_energy": 6,
+      "observed_energy_reduction_percent": -0.24137612828671884,
+      "paired_bootstrap_95pct_low": -66.97028878762517,
+      "paired_bootstrap_95pct_high": 43.90353889992413,
+      "interpretation": "Interval includes zero; no convincing energy advantage established."
+    },
+    {
+      "baseline": "baseline",
+      "alternative": "adaptive",
+      "valid_matched_blocks": 10,
+      "distinct_policy_blocks": 10,
+      "blocks_with_lower_alternative_energy": 5,
+      "observed_energy_reduction_percent": 4.862754354057586,
+      "paired_bootstrap_95pct_low": -39.338427174680454,
+      "paired_bootstrap_95pct_high": 31.61001925554201,
+      "interpretation": "Interval includes zero; no convincing energy advantage established."
+    },
+    {
+      "baseline": "tuned_aggregate",
+      "alternative": "adaptive",
+      "valid_matched_blocks": 10,
+      "distinct_policy_blocks": 10,
+      "blocks_with_lower_alternative_energy": 6,
+      "observed_energy_reduction_percent": 9.954388229693889,
+      "paired_bootstrap_95pct_low": -20.24277690018339,
+      "paired_bootstrap_95pct_high": 25.850432154334424,
+      "interpretation": "Interval includes zero; no convincing energy advantage established."
+    },
+    {
+      "baseline": "tuned_rollup",
+      "alternative": "adaptive",
+      "valid_matched_blocks": 10,
+      "distinct_policy_blocks": 10,
+      "blocks_with_lower_alternative_energy": 5,
+      "observed_energy_reduction_percent": 10.171213476690799,
+      "paired_bootstrap_95pct_low": -55.01893483464462,
+      "paired_bootstrap_95pct_high": 46.151602847478934,
+      "interpretation": "Interval includes zero; no convincing energy advantage established."
+    }
+  ]
+}

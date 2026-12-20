@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: gridwise
+      POSTGRES_USER: gridwise
+      POSTGRES_PASSWORD: gridwise_local_dev
+    volumes:
+      - gridwise_data:/var/lib/postgresql/data
+      - ./sql/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gridwise -d gridwise"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  gridwise_data:
